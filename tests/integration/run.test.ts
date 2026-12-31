@@ -213,9 +213,13 @@ describe('capture', () => {
   });
 
   it('survives a stream that is closed early', async () => {
-    const { result, stderr } = await node(
-      'console.log("x"); require("fs").closeSync(1); setTimeout(() => { console.error("later"); process.exit(4) }, 100)',
-    );
+    // Node.js on macOS aborts at exit if a script has closed its own stdout, so POSIX
+    // systems use a shell for this.
+    const script =
+      'console.log("x"); require("fs").closeSync(1); setTimeout(() => { console.error("later"); process.exit(4) }, 100)';
+    const { result, stderr } = isWindows
+      ? await node(script)
+      : await start(['sh', '-c', 'echo x; exec 1>&-; sleep 0.1; echo later >&2; exit 4']);
     expect(result.exitCode).toBe(4);
     expect(stderr.toString()).toBe('later\n');
   });
