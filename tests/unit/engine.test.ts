@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import type { Diagnostic } from '../../src/core/result.js';
 import { ExcerptCollector } from '../../src/engine/excerpt.js';
 import { classifyLine, looksLikeFailure } from '../../src/engine/line-classifier.js';
 import { computeMetrics } from '../../src/engine/metrics.js';
+import { selectDiagnostics } from '../../src/engine/selection.js';
 import { buildSummary, summaryText } from '../../src/engine/summary-builder.js';
 import { classifyCommand } from '../../src/parsers/detector.js';
 import { getParser, listParsers } from '../../src/parsers/registry.js';
@@ -218,6 +220,38 @@ describe('interpretation', () => {
     const start = performance.now();
     for (const parser of listParsers()) analyze(parser, { stdout: hostile, stderr: hostile });
     expect(performance.now() - start).toBeLessThan(5000);
+  });
+});
+
+describe('paths', () => {
+  const entry: Diagnostic = {
+    severity: 'error',
+    kind: 'compile',
+    message: 'bad',
+    code: null,
+    testName: null,
+    location: null,
+    group: null,
+    context: [],
+    occurrences: 1,
+    origin: { stream: 'stdout', line: 1 },
+  };
+  const shorten = (file: string, cwd: string): string | undefined =>
+    selectDiagnostics(
+      [{ ...entry, location: { file, line: 1, column: 1 } }],
+      1,
+      0,
+      10,
+      cwd,
+    ).shown[0]?.location?.file.replaceAll('\\', '/');
+
+  it.each([
+    ['/home/dev/shop/src/a.ts', '/home/dev/shop', 'src/a.ts'],
+    ['/home/dev/other/a.ts', '/home/dev/shop', '/home/dev/other/a.ts'],
+    ['C:/work/shop/src/a.ts', 'C:\\work\\shop', 'src/a.ts'],
+    ['D:/lib/a.ts', 'C:\\work\\shop', 'D:/lib/a.ts'],
+  ])('shows %s from %s as %s on every host', (file, cwd, expected) => {
+    expect(shorten(file, cwd)).toBe(expected);
   });
 });
 

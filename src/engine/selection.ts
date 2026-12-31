@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { isInside, type Verbosity } from '../core/configuration.js';
+import { type Verbosity } from '../core/configuration.js';
 import type { Diagnostic, Excerpt } from '../core/result.js';
 import { isForeignFile } from '../parsers/support.js';
 
@@ -53,11 +53,17 @@ export function selectDiagnostics(
   return { shown, omitted: entries.length - shown.length, linesUsed };
 }
 
+/**
+ * Shortens paths inside the project. The path style follows the project directory, not
+ * the host, so that output recorded on Windows reads the same everywhere.
+ */
 function relativeLocation(entry: Diagnostic, cwd: string): Diagnostic['location'] {
   const at = entry.location;
-  if (!at || !path.isAbsolute(at.file) || isForeignFile(at.file) || !isInside(cwd, at.file))
-    return at;
-  return { ...at, file: path.relative(cwd, at.file) };
+  const style = /^[a-z]:[\\/]/i.test(cwd) ? path.win32 : path.posix;
+  if (!at || !style.isAbsolute(at.file) || isForeignFile(at.file)) return at;
+  const file = style.relative(cwd, at.file);
+  const isOutside = file === '..' || file.startsWith(`..${style.sep}`) || style.isAbsolute(file);
+  return isOutside ? at : { ...at, file };
 }
 
 export function limitExcerpt(excerpt: Excerpt, budget: number): Excerpt {
