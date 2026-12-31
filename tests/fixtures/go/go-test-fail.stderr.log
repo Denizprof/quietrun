@@ -1,0 +1,3 @@
+# example.com/shop/tax [example.com/shop/tax.test]
+tax/rate.go:12:9: undefined: Rate
+tax/rate.go:18:15: cannot use "7" (untyped string constant) as float64 value in assignment

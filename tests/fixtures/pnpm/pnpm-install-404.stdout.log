@@ -1,0 +1,7 @@
+ ERR_PNPM_FETCH_404  GET https://registry.npmjs.org/quietrun-definitely-missing-pkg: Not Found - 404
+
+This error happened while installing a direct dependency of C:\work\shop\pn404
+
+quietrun-definitely-missing-pkg is not in the npm registry, or you have no permission to fetch it.
+
+No authorization header was set for the request.

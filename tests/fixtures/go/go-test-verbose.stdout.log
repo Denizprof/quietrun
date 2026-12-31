@@ -1,0 +1,13 @@
+=== RUN   TestAdd
+--- PASS: TestAdd (0.00s)
+=== RUN   TestDivide
+    math_test.go:12: dividing 4 by 2
+    math_test.go:14: Divide(4, 2) = 3; want 2
+--- FAIL: TestDivide (0.00s)
+=== RUN   TestSlow
+    math_test.go:20: skipping in short mode
+--- SKIP: TestSlow (0.00s)
+FAIL
+exit status 1
+FAIL	example.com/shop/calc	0.004s
+FAIL

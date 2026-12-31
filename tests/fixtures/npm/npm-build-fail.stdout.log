@@ -1,0 +1,12 @@
+
+> fx@1.0.0 build
+> tsc --noEmit -p .
+
+src/bad.ts(2,29): error TS2322: Type 'string' is not assignable to type 'number'.
+src/bad.ts(3,42): error TS2339: Property 'nickname' does not exist on type 'User'.
+src/bad.ts(4,7): error TS2322: Type '(a: { deep: { value: string; }; }) => void' is not assignable to type '(a: { deep: { value: number; }; }) => void'.
+  Types of parameters 'a' and 'a' are incompatible.
+    Type '{ deep: { value: number; }; }' is not assignable to type '{ deep: { value: string; }; }'.
+      The types of 'deep.value' are incompatible between these types.
+        Type 'number' is not assignable to type 'string'.
+src/bad.ts(5,19): error TS2304: Cannot find name 'missing'.

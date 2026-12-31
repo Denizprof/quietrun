@@ -1,0 +1,98 @@
+[@ws/b]: ✔ is fine (0.7948ms)
+[@ws/b]: ✔ is also fine (0.1485ms)
+[@ws/a]: deprecated: discount
+[@ws/b]: ℹ tests 2
+[@ws/a]: ▶ cart
+[@ws/a]:   ✔ sums items (1.0596ms)
+[@ws/b]: ℹ suites 0
+[@ws/b]: ℹ pass 2
+[@ws/b]: ℹ fail 0
+[@ws/b]: ℹ cancelled 0
+[@ws/b]: ℹ skipped 0
+[@ws/b]: ℹ todo 0
+[@ws/b]: ℹ duration_ms 304.0088
+[@ws/a]:   ✖ applies discount (1.5891ms)
+[@ws/a]:   ✖ compares nested (1.1916ms)
+[@ws/a]:   ﹣ later (0.1861ms) # SKIP
+[@ws/a]:   ▶ users
+[@ws/a]:     ✖ reads the profile (0.1504ms)
+[@ws/a]:   ✖ users (0.337ms)
+[@ws/a]: ✖ cart (5.7222ms)
+[@ws/a]: ℹ tests 5
+[@ws/a]: ℹ suites 2
+[@ws/a]: ℹ pass 1
+[@ws/a]: ℹ fail 3
+[@ws/a]: ℹ cancelled 0
+[@ws/a]: ℹ skipped 1
+[@ws/a]: ℹ todo 0
+[@ws/a]: ℹ duration_ms 321.0909
+[@ws/a]: 
+[@ws/a]: ✖ failing tests:
+[@ws/a]: 
+[@ws/a]: test at cart.test.mjs:5:3
+[@ws/a]: ✖ applies discount (1.5891ms)
+[@ws/a]:   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+[@ws/a]:   
+[@ws/a]:   90 !== 100
+[@ws/a]:   
+[@ws/a]:       at TestContext.<anonymous> (file:///C:/work/shop/wsb/packages/a/cart.test.mjs:7:12)
+[@ws/a]:       at Test.runInAsyncScope (node:async_hooks:226:14)
+[@ws/a]:       at Test.run (node:internal/test_runner/test:1402:25)
+[@ws/a]:       at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+[@ws/a]:       at Test.postRun (node:internal/test_runner/test:1542:19)
+[@ws/a]:       at Test.run (node:internal/test_runner/test:1467:12)
+[@ws/a]:       at async Promise.all (index 0)
+[@ws/a]:       at async Suite.run (node:internal/test_runner/test:1905:7)
+[@ws/a]:       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+[@ws/a]:     generatedMessage: true,
+[@ws/a]:     code: 'ERR_ASSERTION',
+[@ws/a]:     actual: 90,
+[@ws/a]:     expected: 100,
+[@ws/a]:     operator: 'strictEqual',
+[@ws/a]:     diff: 'simple'
+[@ws/a]:   }
+[@ws/a]: 
+[@ws/a]: test at cart.test.mjs:9:3
+[@ws/a]: ✖ compares nested (1.1916ms)
+[@ws/a]:   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+[@ws/a]:   + actual - expected
+[@ws/a]:   
+[@ws/a]:     {
+[@ws/a]:       a: 1,
+[@ws/a]:       b: [
+[@ws/a]:         1,
+[@ws/a]:   +     2
+[@ws/a]:   -     3
+[@ws/a]:       ]
+[@ws/a]:     }
+[@ws/a]:   
+[@ws/a]:       at TestContext.<anonymous> (file:///C:/work/shop/wsb/packages/a/cart.test.mjs:9:40)
+[@ws/a]:       at Test.runInAsyncScope (node:async_hooks:226:14)
+[@ws/a]:       at Test.run (node:internal/test_runner/test:1402:25)
+[@ws/a]:       at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+[@ws/a]:       at Test.postRun (node:internal/test_runner/test:1542:19)
+[@ws/a]:       at Test.run (node:internal/test_runner/test:1467:12)
+[@ws/a]:       at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+[@ws/a]:     generatedMessage: true,
+[@ws/a]:     code: 'ERR_ASSERTION',
+[@ws/a]:     actual: { a: 1, b: [ 1, 2 ] },
+[@ws/a]:     expected: { a: 1, b: [ 1, 3 ] },
+[@ws/a]:     operator: 'deepStrictEqual',
+[@ws/a]:     diff: 'simple'
+[@ws/a]:   }
+[@ws/a]: 
+[@ws/a]: test at cart.test.mjs:12:5
+[@ws/a]: ✖ reads the profile (0.1504ms)
+[@ws/a]:   TypeError [Error]: Cannot read properties of undefined (reading 'name')
+[@ws/a]:       at lookup (file:///C:/work/shop/src/cart.js:5:46)
+[@ws/a]:       at TestContext.<anonymous> (file:///C:/work/shop/wsb/packages/a/cart.test.mjs:12:37)
+[@ws/a]:       at Test.runInAsyncScope (node:async_hooks:226:14)
+[@ws/a]:       at Test.run (node:internal/test_runner/test:1402:25)
+[@ws/a]:       at Test.start (node:internal/test_runner/test:1262:17)
+[@ws/a]:       at node:internal/test_runner/test:1903:71
+[@ws/a]:       at node:internal/per_context/primordials:505:82
+[@ws/a]:       at new Promise (<anonymous>)
+[@ws/a]:       at new SafePromise (node:internal/per_context/primordials:479:3)
+[@ws/a]:       at node:internal/per_context/primordials:505:9
+The command failed in workspace @ws/a@workspace:packages/a with exit code 1
+Failed with errors in 0s 627ms

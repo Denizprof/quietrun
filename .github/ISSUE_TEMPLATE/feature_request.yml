@@ -1,0 +1,20 @@
+name: Feature request
+description: Support for a tool, or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: For a new tool, a sample of its real output
+      description: Passing and failing, without secrets.
+      render: text
+  - type: textarea
+    id: idea
+    attributes:
+      label: What could the solution look like?

@@ -1,0 +1,100 @@
+Scope: 2 of 3 workspace projects
+packages/a test$ node --test
+packages/b test$ node --test
+packages/a test: deprecated: discount
+packages/b test: ✔ is fine (0.6366ms)
+packages/b test: ✔ is also fine (0.115ms)
+packages/b test: ℹ tests 2
+packages/b test: ℹ suites 0
+packages/b test: ℹ pass 2
+packages/b test: ℹ fail 0
+packages/b test: ℹ cancelled 0
+packages/b test: ℹ skipped 0
+packages/b test: ℹ todo 0
+packages/b test: ℹ duration_ms 104.1097
+packages/a test: ▶ cart
+packages/a test:   ✔ sums items (9.461ms)
+packages/a test:   ✖ applies discount (2.0544ms)
+packages/a test:   ✖ compares nested (1.406ms)
+packages/a test:   ﹣ later (0.1823ms) # SKIP
+packages/a test:   ▶ users
+packages/a test:     ✖ reads the profile (0.2123ms)
+packages/a test:   ✖ users (0.4479ms)
+packages/a test: ✖ cart (15.3703ms)
+packages/a test: ℹ tests 5
+packages/a test: ℹ suites 2
+packages/a test: ℹ pass 1
+packages/a test: ℹ fail 3
+packages/a test: ℹ cancelled 0
+packages/a test: ℹ skipped 1
+packages/a test: ℹ todo 0
+packages/a test: ℹ duration_ms 309.0367
+packages/a test: ✖ failing tests:
+packages/a test: test at cart.test.mjs:5:3
+packages/a test: ✖ applies discount (2.0544ms)
+packages/a test:   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+packages/a test:   
+packages/a test:   90 !== 100
+packages/a test:   
+packages/a test:       at TestContext.<anonymous> (file:///C:/work/shop/wsp/packages/a/cart.test.mjs:7:12)
+packages/a test:       at Test.runInAsyncScope (node:async_hooks:226:14)
+packages/a test:       at Test.run (node:internal/test_runner/test:1402:25)
+packages/a test:       at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+packages/a test:       at Test.postRun (node:internal/test_runner/test:1542:19)
+packages/a test:       at Test.run (node:internal/test_runner/test:1467:12)
+packages/a test:       at async Promise.all (index 0)
+packages/a test:       at async Suite.run (node:internal/test_runner/test:1905:7)
+packages/a test:       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+packages/a test:     generatedMessage: true,
+packages/a test:     code: 'ERR_ASSERTION',
+packages/a test:     actual: 90,
+packages/a test:     expected: 100,
+packages/a test:     operator: 'strictEqual',
+packages/a test:     diff: 'simple'
+packages/a test:   }
+packages/a test: test at cart.test.mjs:9:3
+packages/a test: ✖ compares nested (1.406ms)
+packages/a test:   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+packages/a test:   + actual - expected
+packages/a test:   
+packages/a test:     {
+packages/a test:       a: 1,
+packages/a test:       b: [
+packages/a test:         1,
+packages/a test:   +     2
+packages/a test:   -     3
+packages/a test:       ]
+packages/a test:     }
+packages/a test:   
+packages/a test:       at TestContext.<anonymous> (file:///C:/work/shop/wsp/packages/a/cart.test.mjs:9:40)
+packages/a test:       at Test.runInAsyncScope (node:async_hooks:226:14)
+packages/a test:       at Test.run (node:internal/test_runner/test:1402:25)
+packages/a test:       at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+packages/a test:       at Test.postRun (node:internal/test_runner/test:1542:19)
+packages/a test:       at Test.run (node:internal/test_runner/test:1467:12)
+packages/a test:       at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+packages/a test:     generatedMessage: true,
+packages/a test:     code: 'ERR_ASSERTION',
+packages/a test:     actual: { a: 1, b: [ 1, 2 ] },
+packages/a test:     expected: { a: 1, b: [ 1, 3 ] },
+packages/a test:     operator: 'deepStrictEqual',
+packages/a test:     diff: 'simple'
+packages/a test:   }
+packages/a test: test at cart.test.mjs:12:5
+packages/a test: ✖ reads the profile (0.2123ms)
+packages/a test:   TypeError [Error]: Cannot read properties of undefined (reading 'name')
+packages/a test:       at lookup (file:///C:/work/shop/src/cart.js:5:46)
+packages/a test:       at TestContext.<anonymous> (file:///C:/work/shop/wsp/packages/a/cart.test.mjs:12:37)
+packages/a test:       at Test.runInAsyncScope (node:async_hooks:226:14)
+packages/a test:       at Test.run (node:internal/test_runner/test:1402:25)
+packages/a test:       at Test.start (node:internal/test_runner/test:1262:17)
+packages/a test:       at node:internal/test_runner/test:1903:71
+packages/a test:       at node:internal/per_context/primordials:505:82
+packages/a test:       at new Promise (<anonymous>)
+packages/a test:       at new SafePromise (node:internal/per_context/primordials:479:3)
+packages/a test:       at node:internal/per_context/primordials:505:9
+packages/b test: Done
+packages/a test: Failed
+C:\work\shop\wsp\packages\a:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @ws/a@1.0.0 test: `node --test`
+Exit status 1

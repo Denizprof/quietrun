@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 837" width="920" height="837" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+<title>npm test prints 306 lines; quietrun reduces them to the two failures, their locations and the log path</title>
+<rect x="0.5" y="0.5" width="919" height="836" rx="10" fill="#161b22" stroke="#333b47"/>
+<circle cx="24" cy="22" r="5" fill="#4a5361"/><circle cx="42" cy="22" r="5" fill="#4a5361"/><circle cx="60" cy="22" r="5" fill="#4a5361"/>
+<text x="28" y="66" fill="#d8dce3" xml:space="preserve">$ npm test</text>
+<text x="28" y="104" fill="#8b94a3" xml:space="preserve">&gt; shop@1.0.0 test</text>
+<text x="28" y="123" fill="#8b94a3" xml:space="preserve">&gt; node --test</text>
+<text x="28" y="161" fill="#8b94a3" xml:space="preserve">▶ cart</text>
+<text x="28" y="180" fill="#8b94a3" xml:space="preserve">  ✖ applies a discount (4.1434ms)</text>
+<text x="28" y="199" fill="#8b94a3" xml:space="preserve">  ✖ rounds to cents (0.7096ms)</text>
+<text x="28" y="218" fill="#8b94a3" xml:space="preserve">  ✔ adds 1 items (0.1524ms)</text>
+<text x="28" y="237" fill="#8b94a3" xml:space="preserve">  ✔ adds 2 items (0.0817ms)</text>
+<text x="28" y="256" fill="#8b94a3" xml:space="preserve">  ✔ adds 3 items (0.0787ms)</text>
+<text x="28" y="275" fill="#f0b95a" xml:space="preserve">… 296 more lines</text>
+<line x1="0" y1="299" x2="920" y2="299" stroke="#333b47"/>
+<text x="28" y="328" fill="#d8dce3" xml:space="preserve">$ quietrun -- npm test</text>
+<text x="28" y="353" fill="#f2828a" xml:space="preserve">quietrun · FAILED (exit 1) · 635ms</text>
+<text x="28" y="372" fill="#8b94a3" xml:space="preserve">$ npm test</text>
+<text x="28" y="410" fill="#f0b95a" xml:space="preserve">Tests: 2 failed, 238 passed, 240 total</text>
+<text x="28" y="448" fill="#f0b95a" xml:space="preserve">Errors (2)</text>
+<text x="28" y="467" fill="#f2828a" xml:space="preserve">  applies a discount</text>
+<text x="28" y="486" fill="#7cc4d4" xml:space="preserve">    cart.test.js:7:12</text>
+<text x="28" y="505" fill="#d8dce3" xml:space="preserve">    AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:</text>
+<text x="28" y="524" fill="#d8dce3" xml:space="preserve">      99.9 !== 90</text>
+<text x="28" y="543" fill="#7cc4d4" xml:space="preserve">    stdout.log:259</text>
+<text x="28" y="562" fill="#f2828a" xml:space="preserve">  rounds to cents</text>
+<text x="28" y="581" fill="#7cc4d4" xml:space="preserve">    cart.test.js:10:12</text>
+<text x="28" y="600" fill="#d8dce3" xml:space="preserve">    AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:</text>
+<text x="28" y="619" fill="#d8dce3" xml:space="preserve">      + actual - expected</text>
+<text x="28" y="657" fill="#d8dce3" xml:space="preserve">      + 0.30000000000000004</text>
+<text x="28" y="676" fill="#d8dce3" xml:space="preserve">      - 0.3</text>
+<text x="28" y="695" fill="#d8dce3" xml:space="preserve">           ^</text>
+<text x="28" y="714" fill="#7cc4d4" xml:space="preserve">    stdout.log:283</text>
+<text x="28" y="752" fill="#8b94a3" xml:space="preserve">Output: 306 lines, 8 quoted · 9.4 KB → 467 B (95.1% smaller, est. 2,286 fewer tokens)</text>
+<text x="28" y="771" fill="#8b94a3" xml:space="preserve">Parser: npm + node-test (high confidence)</text>
+<text x="28" y="790" fill="#8b94a3" xml:space="preserve">Logs:   .quietrun\runs\20261231-201753287-460f4fb2</text>
+<text x="28" y="809" fill="#8b94a3" xml:space="preserve">        quietrun logs --stdout 20261231-201753287-460f4fb2  (or --stderr)</text>
+</svg>

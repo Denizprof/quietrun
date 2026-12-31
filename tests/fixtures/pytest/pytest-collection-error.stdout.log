@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\work\shop
+collected 0 items / 1 error
+
+=================================== ERRORS ====================================
+_____________________ ERROR collecting p2/test_broken.py ______________________
+ImportError while importing test module 'C:\work\shop\p2\test_broken.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\..\..\..\Programs\Python\Python312\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+p2\test_broken.py:1: in <module>
+    import nope_module
+E   ModuleNotFoundError: No module named 'nope_module'
+=========================== short test summary info ===========================
+ERROR p2/test_broken.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+============================== 1 error in 0.39s ===============================

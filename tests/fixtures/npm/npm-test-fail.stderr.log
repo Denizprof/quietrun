@@ -1,0 +1,74 @@
+stderr | v/cart.test.js > cart > applies discount
+deprecated: discount
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  v/broken.test.js [ v/broken.test.js ]
+Error: Cannot find module './nope.js' imported from C:/work/shop/v/broken.test.js
+ ❯ v/broken.test.js:1:1
+      1| import './nope.js';
+       | ^
+      2|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  v/cart.test.js > cart > applies discount
+AssertionError: expected 90 to be 100 // Object.is equality
+
+- Expected
++ Received
+
+- 100
++ 90
+
+ ❯ v/cart.test.js:7:42
+      5|   it('applies discount', () => {
+      6|     console.warn('deprecated: discount');
+      7|     expect(total([{price:50,qty:2}],10)).toBe(100);
+       |                                          ^
+      8|   });
+      9|   it('compares nested', () => { expect({a:1,b:[1,2]}).toEqual({a:1,b:[…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  v/cart.test.js > cart > compares nested
+AssertionError: expected { a: 1, b: [ 1, 2 ] } to deeply equal { a: 1, b: [ 1, 3 ] }
+
+- Expected
++ Received
+
+  {
+    "a": 1,
+    "b": [
+      1,
+-     3,
++     2,
+    ],
+  }
+
+ ❯ v/cart.test.js:9:55
+      7|     expect(total([{price:50,qty:2}],10)).toBe(100);
+      8|   });
+      9|   it('compares nested', () => { expect({a:1,b:[1,2]}).toEqual({a:1,b:[…
+       |                                                       ^
+     10|   it.skip('later', () => {});
+     11|   describe('users', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  v/cart.test.js > cart > users > reads the profile
+TypeError: Cannot read properties of undefined (reading 'name')
+ ❯ lookup src/cart.js:5:46
+      3|   return sum - discount;
+      4| }
+      5| export const lookup = (user) => user.profile.name;
+       |                                              ^
+      6|
+ ❯ v/cart.test.js:12:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

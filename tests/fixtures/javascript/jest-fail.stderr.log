@@ -1,0 +1,90 @@
+FAIL j/broken.test.cjs
+  ● Test suite failed to run
+
+    Cannot find module './nope.js' from 'j/broken.test.cjs'
+
+    > 1 | require('./nope.js');
+        | ^
+      2 |
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.<anonymous> (j/broken.test.cjs:1:1)
+
+FAIL j/cart.test.cjs
+  ● Console
+
+    console.warn
+      deprecated: discount
+
+      3 |   it('sums items', () => { expect(total([{price:1,qty:2}])).toBe(2); });
+      4 |   it('applies discount', () => {
+    > 5 |     console.warn('deprecated: discount');
+        |             ^
+      6 |     expect(total([{price:50,qty:2}],10)).toBe(100);
+      7 |   });
+      8 |   it('compares nested', () => { expect({a:1,b:[1,2]}).toEqual({a:1,b:[1,3]}); });
+
+      at Object.<anonymous> (j/cart.test.cjs:5:13)
+
+  ● cart › applies discount
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 100
+    Received: 90
+
+      4 |   it('applies discount', () => {
+      5 |     console.warn('deprecated: discount');
+    > 6 |     expect(total([{price:50,qty:2}],10)).toBe(100);
+        |                                          ^
+      7 |   });
+      8 |   it('compares nested', () => { expect({a:1,b:[1,2]}).toEqual({a:1,b:[1,3]}); });
+      9 |   it.skip('later', () => {});
+
+      at Object.<anonymous> (j/cart.test.cjs:6:42)
+
+  ● cart › compares nested
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "a": 1,
+        "b": Array [
+          1,
+    -     3,
+    +     2,
+        ],
+      }
+
+       6 |     expect(total([{price:50,qty:2}],10)).toBe(100);
+       7 |   });
+    >  8 |   it('compares nested', () => { expect({a:1,b:[1,2]}).toEqual({a:1,b:[1,3]}); });
+         |                                                       ^
+       9 |   it.skip('later', () => {});
+      10 |   describe('users', () => {
+      11 |     it('reads the profile', () => { lookup({}); });
+
+      at Object.<anonymous> (j/cart.test.cjs:8:55)
+
+  ● cart › users › reads the profile
+
+    TypeError: Cannot read properties of undefined (reading 'name')
+
+    > 1 | const { total, lookup } = { total:(i,d=0)=>i.reduce((a,x)=>a+x.price*x.qty,0)-d, lookup:(u)=>u.profile.name };
+        |                                                                                                        ^
+      2 | describe('cart', () => {
+      3 |   it('sums items', () => { expect(total([{price:1,qty:2}])).toBe(2); });
+      4 |   it('applies discount', () => {
+
+      at lookup (j/cart.test.cjs:1:104)
+      at Object.<anonymous> (j/cart.test.cjs:11:37)
+
+
+Test Suites: 2 failed, 1 passed, 3 total
+Tests:       3 failed, 1 skipped, 3 passed, 7 total
+Snapshots:   0 total
+Time:        1.872 s
+Ran all test suites matching j.

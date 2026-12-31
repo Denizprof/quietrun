@@ -1,0 +1,27 @@
+
+running 4 tests
+test cart::tests::adds ... ok
+test cart::tests::slow ... ignored
+test cart::tests::applies_discount ... FAILED
+test cart::tests::parses ... FAILED
+
+failures:
+
+---- cart::tests::applies_discount stdout ----
+
+thread 'cart::tests::applies_discount' panicked at src/cart.rs:42:9:
+assertion `left == right` failed
+  left: 90
+ right: 100
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- cart::tests::parses stdout ----
+Error: ParseIntError { kind: InvalidDigit }
+
+
+failures:
+    cart::tests::applies_discount
+    cart::tests::parses
+
+test result: FAILED. 1 passed; 2 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

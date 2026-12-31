@@ -1,0 +1,13 @@
+--- FAIL: TestDivide (0.00s)
+    math_test.go:14: Divide(4, 2) = 3; want 2
+--- FAIL: TestParse (0.01s)
+    --- FAIL: TestParse/empty_input (0.00s)
+        parse_test.go:31: unexpected error: EOF
+        parse_test.go:32: got "", want "x"
+FAIL
+FAIL	example.com/shop/calc	0.004s
+ok  	example.com/shop/cart	0.213s
+ok  	example.com/shop/money	(cached)
+?   	example.com/shop/cmd	[no test files]
+FAIL	example.com/shop/tax [build failed]
+FAIL

@@ -1,0 +1,71 @@
+{
+  "name": "quietrun",
+  "version": "0.1.0",
+  "description": "Deterministic, local-first output reduction for noisy development commands. Keeps the full log, hands you the signal.",
+  "keywords": [
+    "cli",
+    "developer-tools",
+    "claude-code",
+    "agent-skills",
+    "ai-agents",
+    "test-output",
+    "logs",
+    "log-reduction"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Denizprof/quietrun.git"
+  },
+  "homepage": "https://github.com/Denizprof/quietrun#readme",
+  "bugs": {
+    "url": "https://github.com/Denizprof/quietrun/issues"
+  },
+  "type": "module",
+  "bin": {
+    "quietrun": "dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "skills",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node scripts/clean.ts && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "npm run build && vitest run tests/integration",
+    "validate:skill": "node dist/cli/index.js skill validate skills/quietrun",
+    "validate:assets": "node scripts/validate-assets.ts",
+    "validate:package": "node scripts/validate-package.ts",
+    "demo": "npm run build && node scripts/generate-demo.ts",
+    "bench": "npm run build && node scripts/benchmark.ts",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run validate:skill && npm run validate:assets && npm run validate:package",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}

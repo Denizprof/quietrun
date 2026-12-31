@@ -1,0 +1,32 @@
+[96msrc/bad.ts[0m:[93m2[0m:[93m29[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'number'.
+
+[7m2[0m export const user: User = { id: 'x', name: 'Ada' };
+[7m [0m [91m                            ~~[0m
+
+  [96msrc/bad.ts[0m:[93m1[0m:[93m25[0m
+    [7m1[0m export interface User { id: number; name: string }
+    [7m [0m [96m                        ~~[0m
+    The expected type comes from property 'id' which is declared here on type 'User'
+
+[96msrc/bad.ts[0m:[93m3[0m:[93m42[0m - [91merror[0m[90m TS2339: [0mProperty 'nickname' does not exist on type 'User'.
+
+[7m3[0m export function pick(u: User) { return u.nickname; }
+[7m [0m [91m                                         ~~~~~~~~[0m
+
+[96msrc/bad.ts[0m:[93m4[0m:[93m7[0m - [91merror[0m[90m TS2322: [0mType '(a: { deep: { value: string; }; }) => void' is not assignable to type '(a: { deep: { value: number; }; }) => void'.
+  Types of parameters 'a' and 'a' are incompatible.
+    Type '{ deep: { value: number; }; }' is not assignable to type '{ deep: { value: string; }; }'.
+      The types of 'deep.value' are incompatible between these types.
+        Type 'number' is not assignable to type 'string'.
+
+[7m4[0m const handler: (a: { deep: { value: number } }) => void = (a: { deep: { value: string } }) => { void a; };
+[7m [0m [91m      ~~~~~~~[0m
+
+[96msrc/bad.ts[0m:[93m5[0m:[93m19[0m - [91merror[0m[90m TS2304: [0mCannot find name 'missing'.
+
+[7m5[0m export { handler, missing };
+[7m [0m [91m                  ~~~~~~~[0m
+
+
+Found 4 errors in the same file, starting at: src/bad.ts[90m:2[0m
+

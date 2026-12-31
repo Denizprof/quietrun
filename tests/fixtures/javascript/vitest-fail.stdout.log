@@ -1,0 +1,16 @@
+
+ RUN  v5.1.2 C:/work/shop
+
+ ❯ v/cart.test.js (5 tests | 3 failed | 1 skipped) 19ms
+   ❯ cart (5)
+     × applies discount 9ms
+     × compares nested 3ms
+     ❯ users (1)
+       × reads the profile 1ms
+ ❯ v/broken.test.js (0 test)
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 failed | 3 passed | 1 skipped (7)
+   Start at  22:55:52
+   Duration  697ms (import 39%, transform 23%, worker 20%, tests 17%, environment 1%)
+

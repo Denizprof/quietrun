@@ -1,0 +1,76 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\work\shop
+collected 9 items
+
+p\test_math.py .FFFEsxX.                                                 [100%]
+
+=================================== ERRORS ====================================
+________________________ ERROR at setup of test_setup _________________________
+
+    @pytest.fixture
+>   def broken(): raise RuntimeError("no database")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: no database
+
+p\test_math.py:12: RuntimeError
+================================== FAILURES ===================================
+_________________________________ test_divide _________________________________
+
+    def test_divide():
+        print("noise")
+>       assert divide(4, 2) == 3
+E       assert 2.0 == 3
+E        +  where 2.0 = divide(4, 2)
+
+p\test_math.py:7: AssertionError
+---------------------------- Captured stdout call -----------------------------
+noise
+_________________________ TestUsers.test_lookup[ada] __________________________
+
+self = <test_math.TestUsers object at 0x0000023CC6561D60>, name = 'ada'
+
+    @pytest.mark.parametrize("name", ["ada", "bob smith"])
+>   def test_lookup(self, name): helper({name: 1})
+                                 ^^^^^^^^^^^^^^^^^
+
+p\test_math.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+d = {'ada': 1}
+
+>   def helper(d): return d["missing"]
+                          ^^^^^^^^^^^^
+E   KeyError: 'missing'
+
+p\test_math.py:3: KeyError
+______________________ TestUsers.test_lookup[bob smith] _______________________
+
+self = <test_math.TestUsers object at 0x0000023CC65620F0>, name = 'bob smith'
+
+    @pytest.mark.parametrize("name", ["ada", "bob smith"])
+>   def test_lookup(self, name): helper({name: 1})
+                                 ^^^^^^^^^^^^^^^^^
+
+p\test_math.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+d = {'bob smith': 1}
+
+>   def helper(d): return d["missing"]
+                          ^^^^^^^^^^^^
+E   KeyError: 'missing'
+
+p\test_math.py:3: KeyError
+============================== warnings summary ===============================
+p/test_math.py::test_warn
+  C:\work\shop\p\test_math.py:20: DeprecationWarning: old api
+    def test_warn(): warnings.warn("old api", DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED p/test_math.py::test_divide - assert 2.0 == 3
+FAILED p/test_math.py::TestUsers::test_lookup[ada] - KeyError: 'missing'
+FAILED p/test_math.py::TestUsers::test_lookup[bob smith] - KeyError: 'missing'
+ERROR p/test_math.py::test_setup - RuntimeError: no database
+= 3 failed, 2 passed, 1 skipped, 1 xfailed, 1 xpassed, 1 warning, 1 error in 0.28s =

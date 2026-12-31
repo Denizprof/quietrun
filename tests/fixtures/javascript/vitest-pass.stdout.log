@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 C:/work/shop
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:55:53
+   Duration  417ms (import 50%, transform 21%, worker 19%, tests 10%, environment 1%)
+

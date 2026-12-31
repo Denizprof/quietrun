@@ -1,0 +1,104 @@
+
+> @ws/a@1.0.0 test
+> node --test
+
+deprecated: discount
+▶ cart
+  ✔ sums items (2.6965ms)
+  ✖ applies discount (1.8398ms)
+  ✖ compares nested (1.7653ms)
+  ﹣ later (0.2472ms) # SKIP
+  ▶ users
+    ✖ reads the profile (0.2362ms)
+  ✖ users (0.4279ms)
+✖ cart (8.958ms)
+ℹ tests 5
+ℹ suites 2
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 166.4929
+
+✖ failing tests:
+
+test at cart.test.mjs:5:3
+✖ applies discount (1.8398ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  90 !== 100
+  
+      at TestContext.<anonymous> (file:///C:/work/shop/ws/packages/a/cart.test.mjs:7:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 90,
+    expected: 100,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at cart.test.mjs:9:3
+✖ compares nested (1.7653ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      a: 1,
+      b: [
+        1,
+  +     2
+  -     3
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///C:/work/shop/ws/packages/a/cart.test.mjs:9:40)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { a: 1, b: [ 1, 2 ] },
+    expected: { a: 1, b: [ 1, 3 ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at cart.test.mjs:12:5
+✖ reads the profile (0.2362ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'name')
+      at lookup (file:///C:/work/shop/src/cart.js:5:46)
+      at TestContext.<anonymous> (file:///C:/work/shop/ws/packages/a/cart.test.mjs:12:37)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at node:internal/test_runner/test:1903:71
+      at node:internal/per_context/primordials:505:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:479:3)
+      at node:internal/per_context/primordials:505:9
+
+> @ws/b@1.0.0 test
+> node --test
+
+✔ is fine (1.1271ms)
+✔ is also fine (0.3617ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.7865

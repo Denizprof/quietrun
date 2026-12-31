@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\work\shop\boom.py", line 5, in <module>
+    load("{}")
+  File "C:\work\shop\boom.py", line 3, in load
+    return json.loads(p)["users"]
+           ~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'users'

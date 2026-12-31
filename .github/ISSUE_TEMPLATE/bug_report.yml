@@ -1,0 +1,31 @@
+name: Bug report
+description: Something is wrong, misleading or missing
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Command and summary
+      description: The full quietrun command line and what it printed.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant part of the original output
+      description: From `quietrun logs --stdout last`. Remove secrets; raw logs are not masked.
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: quietrun --version, node --version, operating system, and the tool that was run
+    validations:
+      required: true

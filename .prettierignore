@@ -1,0 +1,5 @@
+dist
+coverage
+.quietrun
+package-lock.json
+tests/fixtures

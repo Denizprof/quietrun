@@ -1,0 +1,50 @@
+name: Release
+
+# Publishing is a deliberate act: start this workflow by hand, on a version tag. It needs
+# an "npm" environment and trusted publishing configured for the package on npmjs.com.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to npm (otherwise only check and pack)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npm pack --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: quietrun-*.tgz
+          if-no-files-found: error
+
+  publish:
+    if: inputs.publish && startsWith(github.ref, 'refs/tags/v')
+    needs: pack
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - run: npm install --global npm@latest
+      - run: npm publish ./quietrun-*.tgz --provenance --access public

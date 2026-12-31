@@ -1,0 +1,13 @@
+
+C:\work\shop\src\lint.js
+  1:7   warning  'unused' is assigned a value but never used  no-unused-vars
+  3:9   error    Expected '===' and instead saw '=='          eqeqeq
+  3:17  error    'console' is not defined                     no-undef
+  3:17  warning  Unexpected console statement                 no-console
+  4:3   error    'undefinedCall' is not defined               no-undef
+
+C:\work\shop\src\parse.js
+  1:14  error  Parsing error: Unexpected token =
+
+✖ 6 problems (4 errors, 2 warnings)
+

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 84" width="330" height="84" role="img">
+<title>QuietRun</title>
+<g stroke-linecap="round" stroke-width="5" fill="none">
+<path d="M14 16 H50" stroke="#8a93a0" stroke-opacity="0.55"/>
+<path d="M14 28 H64" stroke="#8a93a0" stroke-opacity="0.75"/>
+<path d="M14 56 H58" stroke="#8a93a0" stroke-opacity="0.75"/>
+<path d="M14 68 H40" stroke="#8a93a0" stroke-opacity="0.55"/>
+<path d="M14 42 H78" stroke="#d98a1c"/>
+</g>
+<text x="98" y="55" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="650" letter-spacing="-1.2" fill="#7f8997">Quiet<tspan fill="#d98a1c">Run</tspan></text>
+</svg>

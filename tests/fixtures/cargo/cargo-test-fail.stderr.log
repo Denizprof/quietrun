@@ -1,0 +1,14 @@
+   Compiling serde v1.0.210
+   Compiling shop v0.1.0 (/home/dev/shop)
+warning: unused variable: `rate`
+  --> src/tax.rs:7:9
+   |
+7  |     let rate = 0.19;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_rate`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: `shop` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.31s
+     Running unittests src/lib.rs (target/debug/deps/shop-6c1f0b7d2f7a3c11)
+error: test failed, to rerun pass `--lib`

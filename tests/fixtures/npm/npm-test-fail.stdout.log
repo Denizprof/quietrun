@@ -1,0 +1,20 @@
+
+> fx@1.0.0 test
+> vitest run --dir v
+
+
+ RUN  v5.1.2 C:/work/shop
+
+ ❯ v/broken.test.js (0 test)
+ ❯ v/cart.test.js (5 tests | 3 failed | 1 skipped) 20ms
+   ❯ cart (5)
+     × applies discount 10ms
+     × compares nested 4ms
+     ❯ users (1)
+       × reads the profile 1ms
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 failed | 3 passed | 1 skipped (7)
+   Start at  22:55:50
+   Duration  494ms (transform 47%, import 24%, worker 14%, tests 12%, environment 3%)
+

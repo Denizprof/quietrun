@@ -1,0 +1,95 @@
+
+
+  ✔ is fine
+  ✔ is also fine
+  cart
+    ✔ sums items
+    1) applies discount
+    2) compares nested
+    - later
+    users
+      3) reads the profile
+
+
+  3 passing (12ms)
+  1 pending
+  3 failing
+
+  1) cart
+       applies discount:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+90 !== 100
+
+      + expected - actual
+
+      -90
+      +100
+      
+      at Context.<anonymous> (file:///C:/work/shop/m/cart.test.mjs:7:12)
+      at callFn (file:///C:/work/shop/node_modules/mocha/lib/runnable.js:360:23)
+      at Test.run (file:///C:/work/shop/node_modules/mocha/lib/runnable.js:348:7)
+      at Runner.runTest (file:///C:/work/shop/node_modules/mocha/lib/runner.js:809:10)
+      at file:///C:/work/shop/node_modules/mocha/lib/runner.js:949:12
+      at next (file:///C:/work/shop/node_modules/mocha/lib/runner.js:724:14)
+      at file:///C:/work/shop/node_modules/mocha/lib/runner.js:734:7
+      at next (file:///C:/work/shop/node_modules/mocha/lib/runner.js:595:14)
+      at Immediate._onImmediate (file:///C:/work/shop/node_modules/mocha/lib/runner.js:702:5)
+      at process.processImmediate (node:internal/timers:574:21)
+
+  2) cart
+       compares nested:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    a: 1,
+    b: [
+      1,
++     2
+-     3
+    ]
+  }
+
+      + expected - actual
+
+       {
+         "a": 1
+         "b": [
+           1
+      -    2
+      +    3
+         ]
+       }
+      
+      at Context.<anonymous> (file:///C:/work/shop/m/cart.test.mjs:9:40)
+      at callFn (file:///C:/work/shop/node_modules/mocha/lib/runnable.js:360:23)
+      at Test.run (file:///C:/work/shop/node_modules/mocha/lib/runnable.js:348:7)
+      at Runner.runTest (file:///C:/work/shop/node_modules/mocha/lib/runner.js:809:10)
+      at file:///C:/work/shop/node_modules/mocha/lib/runner.js:949:12
+      at next (file:///C:/work/shop/node_modules/mocha/lib/runner.js:724:14)
+      at file:///C:/work/shop/node_modules/mocha/lib/runner.js:734:7
+      at next (file:///C:/work/shop/node_modules/mocha/lib/runner.js:595:14)
+      at Immediate._onImmediate (file:///C:/work/shop/node_modules/mocha/lib/runner.js:702:5)
+      at process.processImmediate (node:internal/timers:574:21)
+
+  3) cart
+       users
+         reads the profile:
+     TypeError: Cannot read properties of undefined (reading 'name')
+      at lookup (file:///C:/work/shop/src/cart.js:5:46)
+      at Context.<anonymous> (file:///C:/work/shop/m/cart.test.mjs:12:37)
+      at callFn (file:///C:/work/shop/node_modules/mocha/lib/runnable.js:360:23)
+      at Test.run (file:///C:/work/shop/node_modules/mocha/lib/runnable.js:348:7)
+      at Runner.runTest (file:///C:/work/shop/node_modules/mocha/lib/runner.js:809:10)
+      at file:///C:/work/shop/node_modules/mocha/lib/runner.js:949:12
+      at next (file:///C:/work/shop/node_modules/mocha/lib/runner.js:724:14)
+      at file:///C:/work/shop/node_modules/mocha/lib/runner.js:734:7
+      at next (file:///C:/work/shop/node_modules/mocha/lib/runner.js:595:14)
+      at Immediate._onImmediate (file:///C:/work/shop/node_modules/mocha/lib/runner.js:702:5)
+      at process.processImmediate (node:internal/timers:574:21)
+
+
+
